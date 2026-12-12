@@ -26,4 +26,22 @@ public class Ahorcado {
 
         return resultado.trim();
     }
+
+    public boolean introducirLetra(char letra) {
+
+        letra = Character.toUpperCase(letra);
+
+        boolean acertada = false;
+
+        for (int i = 0; i < palabraSecreta.length(); i++) {
+
+            if (palabraSecreta.charAt(i) == letra) {
+
+                palabraOculta[i] = letra;
+                acertada = true;
+            }
+        }
+
+        return acertada;
+    }
 }

@@ -5,11 +5,80 @@ public class Ahorcado {
 
     private String palabraSecreta;
     private char[] palabraOculta;
+    private int errores;
+    private static final int MAX_ERRORES = 6;
+
+    private static final String[] dibujos = {
+
+        // 0 errores
+        "  +---+\n" +
+        "  |   |\n" +
+        "      |\n" +
+        "      |\n" +
+        "      |\n" +
+        "      |\n" +
+        "=========",
+
+        // 1 error: cabeza
+        "  +---+\n" +
+        "  |   |\n" +
+        "  O   |\n" +
+        "      |\n" +
+        "      |\n" +
+        "      |\n" +
+        "=========",
+
+        // 2 errores: tronco
+        "  +---+\n" +
+        "  |   |\n" +
+        "  O   |\n" +
+        "  |   |\n" +
+        "      |\n" +
+        "      |\n" +
+        "=========",
+
+        // 3 errores: brazo izquierdo
+        "  +---+\n" +
+        "  |   |\n" +
+        "  O   |\n" +
+        " /|   |\n" +
+        "      |\n" +
+        "      |\n" +
+        "=========",
+
+        // 4 errores: brazo derecho
+        "  +---+\n" +
+        "  |   |\n" +
+        "  O   |\n" +
+        " /|\\  |\n" +
+        "      |\n" +
+        "      |\n" +
+        "=========",
+
+        // 5 errores: pierna izquierda
+        "  +---+\n" +
+        "  |   |\n" +
+        "  O   |\n" +
+        " /|\\  |\n" +
+        " /    |\n" +
+        "      |\n" +
+        "=========",
+
+        // 6 errores: pierna derecha
+        "  +---+\n" +
+        "  |   |\n" +
+        "  O   |\n" +
+        " /|\\  |\n" +
+        " / \\  |\n" +
+        "      |\n" +
+        "========="
+    };
 
     public Ahorcado(String palabra) {
 
         palabraSecreta = palabra;
         palabraOculta = new char[palabraSecreta.length()];
+        errores = 0;
 
         for (int i = 0; i < palabraOculta.length; i++) {
             palabraOculta[i] = '-';
@@ -42,6 +111,22 @@ public class Ahorcado {
             }
         }
 
+        if (!acertada && errores < MAX_ERRORES) {
+            errores++;
+        }
+
         return acertada;
+    }
+
+    public int getErrores() {
+        return errores;
+    }
+
+    public int getMaxErrores() {
+        return MAX_ERRORES;
+    }
+
+    public void mostrarAhorcado() {
+        System.out.println(dibujos[errores]);
     }
 }

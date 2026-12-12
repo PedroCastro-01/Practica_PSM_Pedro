@@ -27,15 +27,11 @@ public class Main {
         System.out.println("Errores: " + juego.getErrores()
                 + "/" + juego.getMaxErrores());
 
-        while (juego.getErrores() < juego.getMaxErrores()) {
+        while (!juego.haGanado() && !juego.haPerdido()) {
 
             System.out.print("Introduce una letra: ");
 
             String entrada = teclado.nextLine();
-
-            if (entrada.equalsIgnoreCase("salir")) {
-                break;
-            }
 
             if (entrada.length() != 1 ||
                     !Character.isLetter(entrada.charAt(0))) {
@@ -64,6 +60,24 @@ public class Main {
                     + "/" + juego.getMaxErrores());
 
             System.out.println();
+        }
+
+        System.out.println("===== FIN DE LA PARTIDA =====");
+        System.out.println();
+
+        if (juego.haGanado()) {
+
+            System.out.println("¡Enhorabuena!");
+            System.out.println("Has ganado la partida.");
+            System.out.println("Has descubierto la palabra: "
+                    + juego.getPalabraSecreta());
+
+        } else {
+
+            System.out.println("¡Has perdido!");
+            System.out.println("Has alcanzado el maximo de errores.");
+            System.out.println("La palabra era: "
+                    + juego.getPalabraSecreta());
         }
 
         teclado.close();

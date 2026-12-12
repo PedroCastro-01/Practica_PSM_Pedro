@@ -20,9 +20,14 @@ public class Main {
         System.out.println("Modo: Jugador contra la maquina");
         System.out.println();
 
+        juego.mostrarAhorcado();
+
         System.out.println("Palabra: " + juego.mostrarPalabra());
 
-        while (true) {
+        System.out.println("Errores: " + juego.getErrores()
+                + "/" + juego.getMaxErrores());
+
+        while (juego.getErrores() < juego.getMaxErrores()) {
 
             System.out.print("Introduce una letra: ");
 
@@ -49,7 +54,15 @@ public class Main {
                 System.out.println("Letra incorrecta.");
             }
 
+            System.out.println();
+
+            juego.mostrarAhorcado();
+
             System.out.println("Palabra: " + juego.mostrarPalabra());
+
+            System.out.println("Errores: " + juego.getErrores()
+                    + "/" + juego.getMaxErrores());
+
             System.out.println();
         }
 

@@ -1,0 +1,9 @@
+# Archivos compilados de Java
+/bin/
+*.class
+
+# Archivos internos del workspace
+.metadata/
+
+# Archivos temporales
+*.tmp

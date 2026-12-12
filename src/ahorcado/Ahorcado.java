@@ -129,4 +129,26 @@ public class Ahorcado {
     public void mostrarAhorcado() {
         System.out.println(dibujos[errores]);
     }
+
+    public boolean haGanado() {
+
+        for (int i = 0; i < palabraOculta.length; i++) {
+
+            if (palabraOculta[i] == '-') {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    public boolean haPerdido() {
+
+        return errores >= MAX_ERRORES;
+    }
+
+    public String getPalabraSecreta() {
+
+        return palabraSecreta;
+    }
 }

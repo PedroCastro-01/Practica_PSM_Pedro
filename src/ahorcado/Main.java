@@ -74,6 +74,15 @@ public class Main {
 
             char letra = normalizarLetra(entrada.charAt(0));
 
+            if (juego.letraYaIntroducida(letra)) {
+
+                System.out.println("Ya has introducido esa letra.");
+                System.out.println("No se pierde ningun intento.");
+                System.out.println();
+
+                continue;
+            }
+
             boolean acertada = juego.introducirLetra(letra);
 
             if (acertada) {

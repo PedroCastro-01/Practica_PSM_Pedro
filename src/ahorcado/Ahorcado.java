@@ -1,11 +1,15 @@
-
 package ahorcado;
+
+import java.util.HashSet;
+import java.util.Set;
 
 public class Ahorcado {
 
     private String palabraSecreta;
     private char[] palabraOculta;
     private int errores;
+    private Set<Character> letrasIntroducidas;
+
     private static final int MAX_ERRORES = 6;
 
     private static final String[] dibujos = {
@@ -79,6 +83,7 @@ public class Ahorcado {
         palabraSecreta = palabra;
         palabraOculta = new char[palabraSecreta.length()];
         errores = 0;
+        letrasIntroducidas = new HashSet<>();
 
         for (int i = 0; i < palabraOculta.length; i++) {
             palabraOculta[i] = '-';
@@ -96,16 +101,26 @@ public class Ahorcado {
         return resultado.trim();
     }
 
+    public boolean letraYaIntroducida(char letra) {
+
+        letra = Character.toUpperCase(letra);
+
+        return letrasIntroducidas.contains(letra);
+    }
+
     public boolean introducirLetra(char letra) {
 
         letra = Character.toUpperCase(letra);
+
+        if (!letrasIntroducidas.add(letra)) {
+            return palabraSecreta.indexOf(letra) >= 0;
+        }
 
         boolean acertada = false;
 
         for (int i = 0; i < palabraSecreta.length(); i++) {
 
             if (palabraSecreta.charAt(i) == letra) {
-
                 palabraOculta[i] = letra;
                 acertada = true;
             }
@@ -143,12 +158,10 @@ public class Ahorcado {
     }
 
     public boolean haPerdido() {
-
         return errores >= MAX_ERRORES;
     }
 
     public String getPalabraSecreta() {
-
         return palabraSecreta;
     }
 }

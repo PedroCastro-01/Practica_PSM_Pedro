@@ -7,13 +7,23 @@ import javax.swing.JDialog;
 
 public class Competicion {
 
+    private static final int MAX_PARTIDAS = 5;
+    private static final int PUNTOS_VICTORIA = 3;
+
     public void iniciar(Scanner teclado) {
+
+        int puntosJugador1 = 0;
+        int puntosJugador2 = 0;
 
         System.out.println("===== MODO COMPETICION =====");
         System.out.println("Jugador contra jugador");
+        System.out.println("Al mejor de cinco partidas.");
+        System.out.println("El primero en conseguir tres puntos gana.");
         System.out.println();
 
-        for (int partida = 1; partida <= 5; partida++) {
+        mostrarMarcador(puntosJugador1, puntosJugador2);
+
+        for (int partida = 1; partida <= MAX_PARTIDAS; partida++) {
 
             int jugadorPropone;
             int jugadorAdivina;
@@ -49,10 +59,54 @@ public class Competicion {
 
             System.out.println();
 
-            Main.jugarPartida(teclado, palabra);
+            boolean victoria = Main.jugarPartida(teclado, palabra);
+
+            int ganadorPartida;
+
+            if (victoria) {
+                ganadorPartida = jugadorAdivina;
+            } else {
+                ganadorPartida = jugadorPropone;
+            }
+
+            if (ganadorPartida == 1) {
+                puntosJugador1++;
+            } else {
+                puntosJugador2++;
+            }
 
             System.out.println();
+            System.out.println("Punto para el Jugador "
+                    + ganadorPartida);
+
+            mostrarMarcador(puntosJugador1, puntosJugador2);
+
+            if (puntosJugador1 == PUNTOS_VICTORIA ||
+                    puntosJugador2 == PUNTOS_VICTORIA) {
+                break;
+            }
         }
+
+        System.out.println("===== FIN DE LA COMPETICION =====");
+        System.out.println();
+
+        if (puntosJugador1 > puntosJugador2) {
+            System.out.println("¡El Jugador 1 gana la competicion!");
+        } else {
+            System.out.println("¡El Jugador 2 gana la competicion!");
+        }
+
+        mostrarMarcador(puntosJugador1, puntosJugador2);
+    }
+
+    private void mostrarMarcador(int puntosJugador1, int puntosJugador2) {
+
+        System.out.println();
+        System.out.println("========== MARCADOR ==========");
+        System.out.println("Jugador 1: " + puntosJugador1);
+        System.out.println("Jugador 2: " + puntosJugador2);
+        System.out.println("==============================");
+        System.out.println();
     }
 
     private String solicitarPalabra(int jugador) {

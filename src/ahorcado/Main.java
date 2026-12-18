@@ -1,4 +1,3 @@
-
 package ahorcado;
 
 import java.util.Scanner;
@@ -8,29 +7,62 @@ public class Main {
     public static void main(String[] args) {
 
         Scanner teclado = new Scanner(System.in);
+        String opcion;
 
-        BancoPalabras banco = new BancoPalabras();
+        do {
+            System.out.println("===== AHORCADO v1.1 =====");
+            System.out.println();
+            System.out.println("1. Jugador contra la maquina");
+            System.out.println("2. Jugador contra jugador");
+            System.out.println("3. Salir");
+            System.out.print("Selecciona un modo: ");
 
-        String palabra = banco.seleccionarPalabra();
+            opcion = teclado.nextLine();
+
+            switch (opcion) {
+
+                case "1":
+                    BancoPalabras banco = new BancoPalabras();
+
+                    System.out.println();
+                    System.out.println("Modo: Jugador contra la maquina");
+
+                    jugarPartida(teclado, banco.seleccionarPalabra());
+                    break;
+
+                case "2":
+                    Competicion competicion = new Competicion();
+                    competicion.iniciar(teclado);
+                    break;
+
+                case "3":
+                    System.out.println("¡Hasta pronto!");
+                    break;
+
+                default:
+                    System.out.println("Opcion no valida.");
+            }
+
+            System.out.println();
+
+        } while (!opcion.equals("3"));
+
+        teclado.close();
+    }
+
+    public static boolean jugarPartida(Scanner teclado, String palabra) {
 
         Ahorcado juego = new Ahorcado(palabra);
 
-        System.out.println("===== JUEGO DEL AHORCADO =====");
         System.out.println();
-        System.out.println("Modo: Jugador contra la maquina");
-        System.out.println();
-
         juego.mostrarAhorcado();
-
         System.out.println("Palabra: " + juego.mostrarPalabra());
-
         System.out.println("Errores: " + juego.getErrores()
                 + "/" + juego.getMaxErrores());
 
         while (!juego.haGanado() && !juego.haPerdido()) {
 
             System.out.print("Introduce una letra: ");
-
             String entrada = teclado.nextLine();
 
             if (entrada.length() != 1 ||
@@ -40,7 +72,7 @@ public class Main {
                 continue;
             }
 
-            char letra = entrada.charAt(0);
+            char letra = normalizarLetra(entrada.charAt(0));
 
             boolean acertada = juego.introducirLetra(letra);
 
@@ -51,7 +83,6 @@ public class Main {
             }
 
             System.out.println();
-
             juego.mostrarAhorcado();
 
             System.out.println("Palabra: " + juego.mostrarPalabra());
@@ -80,6 +111,23 @@ public class Main {
                     + juego.getPalabraSecreta());
         }
 
-        teclado.close();
+        return juego.haGanado();
+    }
+
+    public static char normalizarLetra(char letra) {
+
+        letra = Character.toUpperCase(letra);
+
+        switch (letra) {
+
+            case 'Á': return 'A';
+            case 'É': return 'E';
+            case 'Í': return 'I';
+            case 'Ó': return 'O';
+            case 'Ú':
+            case 'Ü': return 'U';
+
+            default: return letra;
+        }
     }
 }
